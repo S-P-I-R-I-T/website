@@ -47,14 +47,14 @@ export function AwardGallery({ images }: { images: AwardImage[] }) {
         className="m-auto max-h-none max-w-none bg-transparent p-4 backdrop:bg-black/70 backdrop:backdrop-blur-xl open:animate-[rise_500ms_var(--ease-glass)_both]"
       >
         {active ? (
-          <figure className="glass glass-thick relative rounded-[32px] p-2">
+          <figure className="glass glass-thick relative rounded-[28px] p-2">
             <Image
               src={active.src}
               alt={active.alt}
               width={1080}
               height={1080}
               sizes="90vw"
-              className="max-h-[78dvh] w-auto max-w-[88vw] rounded-[26px] object-contain"
+              className="max-h-[78dvh] w-auto max-w-[88vw] rounded-[20px] object-contain"
             />
             <figcaption className="text-dim px-3 pt-3 pb-1 text-sm">{active.alt}</figcaption>
             <button
@@ -64,7 +64,7 @@ export function AwardGallery({ images }: { images: AwardImage[] }) {
               autoFocus
               className="glass glass-thick glass-press absolute top-4 right-4 grid size-10 place-items-center rounded-full"
             >
-              <CloseIcon width={18} height={18} />
+              <CloseIcon width={20} height={20} />
             </button>
           </figure>
         ) : null}

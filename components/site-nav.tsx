@@ -132,7 +132,7 @@ export function SiteNav() {
                 className="pill-solid flex items-center justify-center gap-1 rounded-[18px] py-4 text-base font-semibold"
               >
                 <T en="Apply" ko="신청하기" />
-                <ArrowRightIcon width={18} height={18} />
+                <ArrowRightIcon />
               </Link>
             </li>
           </ul>
