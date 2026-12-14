@@ -1,32 +1,57 @@
-import Link from "next/link";
-import { socialLinks } from "@/lib/site-data";
-import { EmailCopyButton } from "@/components/email-copy-button";
+import Image from "next/image";
+import { contactEmail, firstTeams, school, socialLinks, teamName } from "@/lib/site-data";
+import { CopyEmailButton } from "@/components/copy-email-button";
+import { Wordmark } from "@/components/wordmark";
+import { InstagramIcon, MailIcon, YouTubeIcon } from "@/components/icons";
+
+const iconButton =
+  "glass glass-press grid size-11 place-items-center rounded-full text-white/80 hover:text-white";
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#0b0d10]/90">
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {socialLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/95 p-2 transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <img src={link.icon} alt={link.alt} className={link.iconClassName} />
-            </Link>
-          ))}
-
-          <EmailCopyButton
-            label="이메일 복사"
-            className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/95 p-2 transition-transform duration-200 hover:-translate-y-0.5"
-            iconClassName="h-6 w-6 object-contain brightness-0"
-          />
+    <footer className="mx-auto w-full max-w-6xl px-4 pt-24 pb-10 sm:px-6">
+      <div className="flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row">
+        <div className="flex flex-col items-center gap-1 sm:items-start">
+          <Wordmark className="text-xl" />
+          <p className="text-faint text-sm">{school.name} · FTC 25323 · 25324</p>
         </div>
 
+        <ul className="flex items-center gap-2">
+          {firstTeams.map((team) => (
+            <li key={team.number}>
+              <a
+                href={team.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`FIRST team ${team.number}`}
+                className="glass glass-press flex h-11 items-center gap-2 rounded-full pr-4 pl-3 text-sm text-white/80 hover:text-white"
+              >
+                <Image
+                  src="/images/FIRST_Vertical_RGB.png"
+                  alt=""
+                  width={24}
+                  height={18}
+                  className="h-4.5 w-auto grayscale invert light:invert-0"
+                />
+                <span className="font-mono tabular-nums">{team.number}</span>
+              </a>
+            </li>
+          ))}
+          {socialLinks.map((link) => (
+            <li key={link.id}>
+              <a href={link.href} target="_blank" rel="noreferrer" aria-label={link.label} className={iconButton}>
+                {link.id === "instagram" ? <InstagramIcon /> : <YouTubeIcon />}
+              </a>
+            </li>
+          ))}
+          <li>
+            <CopyEmailButton aria-label={`Copy email address (${contactEmail})`} className={iconButton}>
+              <MailIcon />
+            </CopyEmailButton>
+          </li>
+        </ul>
       </div>
+      <p className="text-faint mt-8 text-center text-xs sm:text-left">© {new Date().getFullYear()} {teamName}</p>
     </footer>
   );
 }

@@ -1,31 +1,67 @@
-import { MemberCard } from "@/components/member-card";
-import { teamSections } from "@/lib/site-data";
+import Image from "next/image";
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import { teamSections, type Member } from "@/lib/site-data";
+import { PageHeader } from "@/components/page-header";
+
+export const metadata: Metadata = { title: "About" };
+
+function initials(nameEn: string) {
+  return nameEn.replace(/[^A-Z]/g, "").slice(0, 2);
+}
+
+function MemberCard({ member, index }: { member: Member; index: number }) {
+  return (
+    <li className="rise glass group flex flex-col rounded-[22px] p-1.5" style={{ "--i": index } as CSSProperties}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[17px] bg-white/[0.04]">
+        {member.image ? (
+          <Image
+            src={member.image}
+            alt={`Photo of ${member.nameEn}`}
+            fill
+            sizes="(min-width: 1024px) 160px, (min-width: 768px) 20vw, (min-width: 640px) 25vw, 33vw"
+            className="object-cover object-top transition-transform duration-700 ease-(--ease-glass) group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="text-faint grid h-full place-items-center font-mono text-3xl tracking-tight" aria-hidden="true">
+            {initials(member.nameEn)}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col gap-0.5 px-2 pt-2.5 pb-2">
+        <p className="text-sm font-semibold sm:text-base">{member.nameEn}</p>
+        <p className="text-dim text-xs leading-snug sm:text-sm">{member.roleEn}</p>
+      </div>
+    </li>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div id="contents" className="flex-1 w-full flex flex-col pt-5">
-      <h1 className="w-full pl-[35px] text-3xl font-bold my-5">
-        코치 <span className="text-gray-500 font-normal">|</span> 멘토
-      </h1>
-      <div className="cards" id="seniors">
-        {teamSections[0].members.map((member) => (
-          <MemberCard key={member.nameEn} {...member} />
-        ))}
-      </div>
+    <>
+      <PageHeader kicker="About us" title="Team S.P.I.R.I.T">
+        A coach and two teams, 25324 and 25323, designing, building and programming robots together.
+      </PageHeader>
 
-      <h1 className="w-full pl-[35px] text-3xl font-bold my-5">S.P.I.R.I.T-25324</h1>
-      <div className="cards" id="25324">
-        {teamSections[1].members.map((member) => (
-          <MemberCard key={member.nameEn} {...member} />
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:px-6">
+        {teamSections.map((section) => (
+          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-28">
+            <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+              <h2 id={`${section.id}-title`} className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {section.title}
+              </h2>
+              <p className="text-faint font-mono text-sm tabular-nums">
+                {section.caption} · {section.members.length}
+              </p>
+            </div>
+            <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+              {section.members.map((member, index) => (
+                <MemberCard key={member.nameEn} member={member} index={index} />
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
-
-      <h1 className="w-full pl-[35px] text-3xl font-bold my-5">S.P.I.R.I.T-25323</h1>
-      <div className="cards" id="25323">
-        {teamSections[2].members.map((member) => (
-          <MemberCard key={member.nameEn} {...member} />
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

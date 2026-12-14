@@ -1,29 +1,95 @@
 import Image from "next/image";
- 
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { announcement, awardSeasons, heroPhotos, school, seasonRange } from "@/lib/site-data";
+import { HeroSlideshow } from "@/components/hero-slideshow";
+import { Slogan } from "@/components/slogan";
+import { Wordmark } from "@/components/wordmark";
+import { ArrowRightIcon, MapPinIcon } from "@/components/icons";
+
+const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Home() {
   return (
-    <div id="contents" className="flex-1 flex justify-center items-center w-full px-4">
-      <div id="landing_image" className="w-full max-w-xl flex flex-col items-center">
-        <Image src="/images/spiritnewlogo.png" alt="MASK" id="landing_mask" className="h-96 object-contain" width={384} height={384} priority />
+    <>
+      <section className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pt-28 pb-32">
+        {/* the robots, in black and white, are what the glass bends */}
+        <HeroSlideshow photos={heroPhotos} />
 
-        <h2 className="text-[#e9ecef] cursor-default text-2xl my-5 font-bold">
-          team 25323
-          <span className="text-[#adb5bd] font-normal mx-2">|</span>
-          team 25324
-        </h2>
-
-        <Image src="/images/logo_spirit_text.png" alt="SPIRIT" id="landing_text" className="h-20 object-contain" width={320} height={80} priority />
-
-        <div id="slogan" className="group relative mt-5 select-none h-20 w-full text-center">
-          <h1 id="kor" className="absolute w-full text-4xl leading-10 font-light text-white drop-shadow-md origin-top transition-transform duration-100 ease-in-out scale-y-100 group-hover:scale-y-0">
-            <span className="font-normal">혼</span>을 담은 로봇
-          </h1>
-          <h1 id="eng" className="absolute w-full text-4xl leading-10 font-light text-white drop-shadow-md origin-bottom transition-transform duration-100 ease-in-out scale-y-0 group-hover:scale-y-100">
-            A robot with a <span className="font-normal">spirit</span>
-          </h1>
+        <Image
+          src="/images/spiritnewlogo.png"
+          alt="S.P.I.R.I.T emblem"
+          width={320}
+          height={320}
+          preload
+          className="rise size-48 drop-shadow-[0_20px_60px_rgb(0_0_0/0.8)] light:invert light:drop-shadow-[0_20px_50px_rgb(255_255_255/0.9)] sm:size-72"
+        />
+        <h1 className="rise mt-2 text-[clamp(3.25rem,13vw,8.5rem)] leading-none" style={delay(1)}>
+          <Wordmark />
+        </h1>
+        <p className="rise text-dim mt-6 font-mono text-sm tabular-nums sm:text-base" style={delay(2)}>
+          FTC team 25323 <span className="text-faint mx-2">/</span> team 25324
+        </p>
+        <div className="rise mt-10" style={delay(3)}>
+          <Slogan />
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="mx-auto mt-16 grid w-full max-w-6xl gap-3 px-4 sm:mt-24 sm:grid-cols-3 sm:px-6">
+        {announcement ? (
+          <a
+            href={announcement.href}
+            target="_blank"
+            rel="noreferrer"
+            className="glass glass-press group flex items-center gap-3 rounded-full py-4 pr-5 pl-6 sm:col-span-3"
+          >
+            <span className="mr-auto truncate font-medium">{announcement.label}</span>
+            <ArrowRightIcon
+              width={18}
+              height={18}
+              className="text-dim shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:text-white"
+            />
+          </a>
+        ) : null}
+        <Link
+          href="/about"
+          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-1"
+        >
+          <span className="text-dim text-sm">About</span>
+          <span className="flex flex-col gap-3">
+            <MapPinIcon width={28} height={28} className="text-dim" />
+            <span className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[2.6rem]">
+              {school.name}
+            </span>
+            <span className="text-dim">{school.region}</span>
+          </span>
+          <span className="flex items-center justify-between text-lg">
+            Meet the team
+            <ArrowRightIcon className="transition-transform duration-500 group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          href="/awards"
+          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-2"
+        >
+          <span className="text-dim text-sm">Awards</span>
+          <ul className="flex flex-col gap-3">
+            {awardSeasons.map((season) => (
+              <li key={season.year} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0">
+                <span className="text-lg font-medium sm:text-xl">{season.season}</span>
+                <span className="text-dim font-mono text-sm tabular-nums">
+                  {seasonRange(season.year)} · {season.awards.length}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <span className="flex items-center justify-between text-lg">
+            Awards by season
+            <ArrowRightIcon className="transition-transform duration-500 group-hover:translate-x-1" />
+          </span>
+        </Link>
+      </section>
+    </>
   );
 }

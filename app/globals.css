@@ -1,170 +1,332 @@
 @import "tailwindcss";
 
-:root {
-  --background: #1f2022;
-  --foreground: #ffffff;
-}
+/*
+ * S.P.I.R.I.T — monochrome liquid glass
+ * Only black, white and the two at different opacities. No hue anywhere.
+ *
+ * Two themes, set as data-theme on <html> (see the script in app/layout.tsx).
+ * Tailwind's white/black are remapped to the theme's foreground/background, so
+ * text-white, bg-white/10, border-white/10 and friends all flip with the theme.
+ * Use the light: variant for the few things that must differ beyond that.
+ */
+
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-white: var(--fg);
+  --color-black: var(--bg);
+  --font-sans: var(--font-geist), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+[data-theme=dark] {
+  color-scheme: dark;
+  --glass-blur: 22px;
+  --bg: #000;
+  --fg: #fff;
+
+  --orb: rgb(255 255 255 / 0.22);
+  --grain-opacity: 0.07;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  --glass-light: rgb(255 255 255 / 0.14);
+  --glass-top: rgb(255 255 255 / 0.08);
+  --glass-bottom: rgb(255 255 255 / 0.02);
+  --glass-thick-light: rgb(255 255 255 / 0.2);
+  --glass-thick-top: rgb(255 255 255 / 0.12);
+  --glass-thick-bottom: rgb(255 255 255 / 0.04);
+  --glass-thick-base: rgb(12 12 12 / 0.45);
+  --glass-inset-top: rgb(255 255 255 / 0.4);
+  --glass-inset-bottom: rgb(255 255 255 / 0.08);
+  --glass-inner-glow: rgb(255 255 255 / 0.04);
+  --glass-shadow-near: rgb(0 0 0 / 0.4);
+  --glass-shadow-far: rgb(0 0 0 / 0.7);
+  --glass-solid: #141414;
+  --rim-0: rgb(255 255 255 / 0.6);
+  --rim-22: rgb(255 255 255 / 0.12);
+  --rim-50: rgb(255 255 255 / 0.02);
+  --rim-78: rgb(255 255 255 / 0.12);
+  --rim-100: rgb(255 255 255 / 0.45);
+  --pill-glow: rgb(255 255 255 / 0.35);
+}
+
+[data-theme=light] {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #000;
+
+  --orb: rgb(0 0 0 / 0.1);
+  --grain-opacity: 0.05;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* frosted white glass with dark hairline edges */
+  --glass-light: rgb(255 255 255 / 0.7);
+  --glass-top: rgb(255 255 255 / 0.55);
+  --glass-bottom: rgb(255 255 255 / 0.28);
+  --glass-thick-light: rgb(255 255 255 / 0.85);
+  --glass-thick-top: rgb(255 255 255 / 0.65);
+  --glass-thick-bottom: rgb(255 255 255 / 0.4);
+  --glass-thick-base: rgb(250 250 250 / 0.5);
+  --glass-inset-top: rgb(255 255 255 / 0.95);
+  --glass-inset-bottom: rgb(0 0 0 / 0.06);
+  --glass-inner-glow: rgb(255 255 255 / 0.35);
+  --glass-shadow-near: rgb(0 0 0 / 0.08);
+  --glass-shadow-far: rgb(0 0 0 / 0.18);
+  --glass-solid: #f2f2f2;
+  --rim-0: rgb(255 255 255 / 1);
+  --rim-22: rgb(0 0 0 / 0.05);
+  --rim-50: rgb(0 0 0 / 0.08);
+  --rim-78: rgb(0 0 0 / 0.1);
+  --rim-100: rgb(0 0 0 / 0.2);
+  --pill-glow: rgb(0 0 0 / 0.25);
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-* {
-  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100dvh;
   overflow-x: hidden;
-  margin: 0;
+  word-break: keep-all;
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.28);
-  color: #ffffff;
+  background: var(--fg);
+  color: var(--bg);
 }
 
-@layer components {
-  .hamburger {
-    @apply flex flex-col justify-center items-center w-10 h-10 cursor-pointer relative z-[101];
-  }
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
 
-  .hamburger span {
-    @apply block w-6 h-0.5 bg-white transition-all duration-300 ease-in-out;
-  }
+/* ---------- Ambient light behind everything ---------- */
 
-  .hamburger span:not(:last-child) {
-    @apply mb-1;
-  }
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
 
-  .hamburger.active span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
+.ambient__orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--orb), transparent);
+  filter: blur(20px);
+  will-change: transform;
+}
 
-  .hamburger.active span:nth-child(2) {
-    opacity: 0;
-  }
+.ambient__orb:nth-child(1) {
+  width: 60vmax;
+  height: 60vmax;
+  left: -20vmax;
+  top: -25vmax;
+  animation: drift-a 38s var(--ease-glass) infinite alternate;
+}
 
-  .hamburger.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
+.ambient__orb:nth-child(2) {
+  width: 45vmax;
+  height: 45vmax;
+  right: -15vmax;
+  top: 20vh;
+  opacity: 0.7;
+  animation: drift-b 46s var(--ease-glass) infinite alternate;
+}
 
-  .mobile-menu {
-    @apply fixed top-20 right-0 w-64 bg-[#2a2b2e] shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-[99];
-  }
+.ambient__orb:nth-child(3) {
+  width: 50vmax;
+  height: 50vmax;
+  left: 20vw;
+  bottom: -35vmax;
+  opacity: 0.55;
+  animation: drift-c 52s var(--ease-glass) infinite alternate;
+}
 
-  .mobile-menu.active {
-    @apply translate-x-0;
-  }
+/* film grain, keeps flat blacks from banding */
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  opacity: var(--grain-opacity);
+  background-image: var(--grain);
+}
 
-  .mobile-menu ul {
-    @apply flex flex-col p-0 m-0 list-none;
-  }
+@keyframes drift-a {
+  to { transform: translate3d(18vw, 22vh, 0) scale(1.15); }
+}
+@keyframes drift-b {
+  to { transform: translate3d(-24vw, 30vh, 0) scale(0.85); }
+}
+@keyframes drift-c {
+  to { transform: translate3d(-10vw, -28vh, 0) scale(1.2); }
+}
 
-  .mobile-menu li {
-    @apply border-b border-gray-700;
-  }
+/* ---------- Liquid glass ---------- */
 
-  .mobile-menu a {
-    @apply block px-6 py-4 text-white hover:bg-[#3a3b3e] transition-colors;
-  }
+@utility glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(140% 90% at var(--mx, 30%) var(--my, 0%), var(--glass-light), transparent 55%),
+    linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%) brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-inset-top),
+    inset 0 -1px 0 0 var(--glass-inset-bottom),
+    inset 0 0 24px 0 var(--glass-inner-glow),
+    0 1px 2px 0 var(--glass-shadow-near),
+    0 24px 48px -16px var(--glass-shadow-far);
 
-  .cards {
-    @apply grid w-[calc(100vw-40px)] gap-2 justify-items-center mx-auto;
-    grid-template-columns: repeat(auto-fill, minmax(220px, auto));
-  }
-
-  .card {
-    @apply relative flex flex-col items-center bg-transparent z-0 m-[5px_10px] h-[300px] w-[200px] transition-transform duration-200 ease-out;
-  }
-
-  .card:hover {
-    @apply scale-110 z-10 drop-shadow-[0_0_5px_rgba(0,0,0,0.13)];
-  }
-
-  body:has(.card:hover) .card:not(:hover) {
-    @apply opacity-80;
-  }
-
-  .profile {
-    @apply mt-5 h-[200px] relative transition-all duration-200 ease-in;
-    clip-path: circle(70px at center);
-  }
-
-  .halo {
-    @apply absolute top-[50px] w-[140px] h-[140px] bg-transparent border-4 border-transparent rounded-full transition-all duration-150 ease-out;
-  }
-
-  .card:hover .halo {
-    @apply border-white;
-  }
-
-  .name {
-    @apply mt-2.5 text-white text-2xl font-semibold transition-colors duration-200 ease-in;
-  }
-
-  .role {
-    @apply mt-1 text-gray-400 text-2xl font-normal transition-colors duration-200 ease-in;
-  }
-
-  .content details {
-    @apply flex flex-col items-center mb-5 w-full;
-  }
-
-  .content summary {
-    @apply block w-full max-w-2xl mx-auto cursor-pointer relative list-none outline-none pl-8;
-  }
-
-  .content summary::-webkit-details-marker {
-    @apply hidden;
-  }
-
-  .content summary::before {
+  /* light-catching rim: bright on the top-left and bottom-right edges */
+  &::before {
     content: "";
-    @apply absolute border-t-[0.5em] border-t-transparent border-b-[0.5em] border-b-transparent border-l-[0.75em] border-l-white transition-transform duration-200 ease-out;
-    left: 0.5em;
-    top: 0.4em;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      var(--rim-0) 0%,
+      var(--rim-22) 22%,
+      var(--rim-50) 50%,
+      var(--rim-78) 78%,
+      var(--rim-100) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
   }
+}
 
-  .content details[open] summary::before {
-    transform: rotate(90deg);
+/* stronger, thicker glass for small floating controls */
+@utility glass-thick {
+  --glass-blur: 28px;
+  background:
+    radial-gradient(140% 90% at var(--mx, 30%) var(--my, 0%), var(--glass-thick-light), transparent 60%),
+    linear-gradient(180deg, var(--glass-thick-top), var(--glass-thick-bottom)),
+    var(--glass-thick-base);
+}
+
+/* Chromium only: bend what is behind the glass (see GlassEffects) */
+html[data-refract] .glass-refract {
+  -webkit-backdrop-filter: url(#liquid-refract) saturate(170%) brightness(1.05);
+  backdrop-filter: url(#liquid-refract) saturate(170%) brightness(1.05);
+}
+
+/* interactive glass: lifts and squishes slightly, like a drop of liquid */
+@utility glass-press {
+  transition:
+    transform 400ms var(--ease-glass),
+    box-shadow 400ms var(--ease-glass),
+    background 300ms var(--ease-glass);
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
   }
-
-  .content ul {
-    @apply list-none p-0 m-0 w-full text-center;
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
   }
+}
 
-  .content li {
-    @apply text-xl my-1 text-gray-300;
+/* solid foreground-colored control, the one bit of full contrast on a page */
+@utility pill-solid {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow:
+    inset 0 -2px 0 0 color-mix(in srgb, var(--bg) 12%, transparent),
+    0 8px 24px -8px var(--pill-glow);
+}
+
+@utility text-dim {
+  color: color-mix(in srgb, var(--fg) 60%, transparent);
+}
+
+@utility text-faint {
+  color: color-mix(in srgb, var(--fg) 42%, transparent);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
   }
+}
 
-  .content h2 {
-    @apply text-xl font-medium;
+@utility rise {
+  animation: rise 900ms var(--ease-glass) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
   }
+}
 
-  .content h3 {
-    @apply font-extralight text-xl text-center my-4 text-white px-4;
-    word-break: keep-all;
-    overflow-wrap: break-word;
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
   }
+}
 
-  .content a {
-    @apply block text-center text-xl font-light underline text-blue-300 hover:text-blue-200 mt-2;
+/* theme switch: the new theme spreads out from the toggle button as a circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 650ms var(--ease-glass);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
   }
-
-  .images {
-    @apply mt-5 flex justify-around w-full flex-wrap gap-4;
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%));
   }
+}
 
-  .images img {
-    @apply h-48 border border-white object-cover;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--glass-solid) !important;
   }
 }

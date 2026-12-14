@@ -1,60 +1,89 @@
-"use client";
-
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { useSiteActions } from "@/components/site-actions";
-import { socialLinks } from "@/lib/site-data";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { contactEmail, firstTeams, socialLinks } from "@/lib/site-data";
+import { PageHeader } from "@/components/page-header";
+import { CopyEmailButton } from "@/components/copy-email-button";
+import { ArrowUpRightIcon, CopyIcon, InstagramIcon, MailIcon, YouTubeIcon } from "@/components/icons";
 
-function EmailButton() {
-  const { showAlert } = useSiteActions();
+export const metadata: Metadata = { title: "Contact" };
 
-  const copyEmail = () => {
-    const email = "rbs2kla2025@gmail.com";
+const tile =
+  "glass glass-press group flex min-h-48 w-full flex-col justify-between gap-10 rounded-[32px] p-6 text-left";
 
-    navigator.clipboard
-      .writeText(email)
-      .then(() => showAlert("이메일이 복사되었습니다."))
-      .catch((error) => showAlert(`Failed to copy email address: ${error}`));
-  };
-
+function TileBody({ icon, label, value, action }: { icon: ReactNode; label: string; value: string; action: ReactNode }) {
   return (
-    <a
-      href="#"
-      onClick={(event) => {
-        event.preventDefault();
-        copyEmail();
-      }}
-      className="w-48 h-48 bg-white m-5 flex justify-center items-center rounded-2xl transition-all duration-200 ease-out hover:scale-110 hover:!opacity-100 group-hover:opacity-80 shadow-lg cursor-pointer"
-    >
-      <Image src="/images/Email.png" alt="email" className="w-40 brightness-0" width={160} height={160} />
-    </a>
+    <>
+      <span className="flex items-start justify-between">
+        <span className="glass glass-thick grid size-12 place-items-center rounded-2xl">{icon}</span>
+        <span className="text-dim transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white">
+          {action}
+        </span>
+      </span>
+      <span className="flex flex-col gap-1">
+        <span className="text-dim text-sm">{label}</span>
+        <span className="text-xl font-medium break-all sm:text-2xl">{value}</span>
+      </span>
+    </>
   );
 }
 
 export default function ContactPage() {
   return (
-    <div id="contents" className="flex-1 w-screen flex flex-col items-center justify-around">
-      <h1 className="text-8xl mt-0 -mb-12 font-light text-white text-center leading-tight">
-        Contact us
-      </h1>
+    <>
+      <PageHeader kicker="Contact" title="Say hello">
+        Questions, ideas or just curious? Reach us by email or social.
+      </PageHeader>
 
-      <div id="as" className="w-full flex flex-row flex-wrap items-center justify-around px-5 group">
+      <div className="mx-auto grid w-full max-w-6xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        <CopyEmailButton className={`${tile} sm:col-span-2 lg:col-span-1`}>
+          <TileBody icon={<MailIcon />} label="Email · Click to copy" value={contactEmail} action={<CopyIcon />} />
+        </CopyEmailButton>
+
         {socialLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="w-48 h-48 bg-white m-5 flex justify-center items-center rounded-2xl transition-all duration-200 ease-out hover:scale-110 hover:!opacity-100 group-hover:opacity-80 shadow-lg"
-          >
-            <Image src={link.icon} alt={link.alt} className="w-40 object-contain" width={160} height={160} />
-          </Link>
+          <a key={link.id} href={link.href} target="_blank" rel="noreferrer" className={tile}>
+            <TileBody
+              icon={link.id === "instagram" ? <InstagramIcon /> : <YouTubeIcon />}
+              label={link.label}
+              value={link.handle}
+              action={<ArrowUpRightIcon />}
+            />
+          </a>
         ))}
 
-        <EmailButton />
+        {firstTeams.map((team) => (
+          <a key={team.number} href={team.href} target="_blank" rel="noreferrer" className={tile}>
+            <TileBody
+              icon={
+                <Image
+                  src="/images/FIRST_Vertical_RGB.png"
+                  alt=""
+                  width={28}
+                  height={21}
+                  className="h-5 w-auto grayscale invert light:invert-0"
+                />
+              }
+              label="FIRST Tech Challenge"
+              value={`Team ${team.number}`}
+              action={<ArrowUpRightIcon />}
+            />
+          </a>
+        ))}
+
+        <Link
+          href="/apply"
+          className="pill-solid glass-press group flex min-h-48 flex-col justify-between gap-10 rounded-[32px] p-6"
+        >
+          <span className="flex justify-end">
+            <ArrowUpRightIcon className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+          <span className="flex flex-col gap-1">
+            <span className="text-sm text-black/55">Apply</span>
+            <span className="text-2xl font-semibold">Apply to S.P.I.R.I.T</span>
+          </span>
+        </Link>
       </div>
-    </div>
+    </>
   );
 }
