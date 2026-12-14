@@ -4,10 +4,11 @@ import type { CSSProperties } from "react";
 import { applications, socialLinks, type Application } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
+import { T } from "@/components/t";
 
 export const metadata: Metadata = {
   title: "Apply",
-  description: "See which S.P.I.R.I.T applications are open and apply.",
+  description: "Team recruitment, scrims and practice matches: see what is open with S.P.I.R.I.T and apply.",
 };
 
 // Re-render hourly so calls past their deadline move to "Closed" without a redeploy.
@@ -45,18 +46,22 @@ function OpenCard({ application, today, index }: { application: Application; tod
       <div className="flex flex-col gap-4">
         <p className="flex items-center gap-2 text-sm font-medium">
           <span className="size-2 rounded-full bg-white shadow-[0_0_12px_rgb(255_255_255/0.8)]" aria-hidden="true" />
-          Open
+          <T en="Open" ko="접수 중" />
           {application.team ? <span className="text-faint font-mono tabular-nums">· {application.team}</span> : null}
         </p>
-        <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{application.title}</h3>
+        <h3 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+          <T en={application.title} ko={application.titleKo} />
+        </h3>
         {application.description ? (
-          <p className="text-dim max-w-xl text-lg leading-relaxed">{application.description}</p>
+          <p className="text-dim max-w-xl text-lg leading-relaxed">
+            <T en={application.description} ko={application.descriptionKo} />
+          </p>
         ) : null}
         {application.roles?.length ? (
           <ul className="flex flex-wrap gap-2" aria-label="Roles">
-            {application.roles.map((role) => (
+            {application.roles.map((role, i) => (
               <li key={role} className="glass rounded-full px-3.5 py-1.5 text-sm">
-                {role}
+                <T en={role} ko={application.rolesKo?.[i]} />
               </li>
             ))}
           </ul>
@@ -68,14 +73,20 @@ function OpenCard({ application, today, index }: { application: Application; tod
           {application.deadline && left !== null ? (
             <>
               <span className="text-4xl font-semibold tracking-tight tabular-nums">
-                {left === 0 ? "Closes today" : `D-${left}`}
+                {left === 0 ? <T en="Closes today" ko="오늘 마감" /> : `D-${left}`}
               </span>
-              <span className="text-dim text-sm tabular-nums">Closes {formatDate(application.deadline)}</span>
+              <span className="text-dim text-sm tabular-nums">
+                <T en={`Closes ${formatDate(application.deadline)}`} ko={`${formatDate(application.deadline)} 마감`} />
+              </span>
             </>
           ) : (
             <>
-              <span className="text-2xl font-semibold tracking-tight">Rolling</span>
-              <span className="text-dim text-sm">No deadline</span>
+              <span className="text-2xl font-semibold tracking-tight">
+                <T en="Rolling" ko="상시 접수" />
+              </span>
+              <span className="text-dim text-sm">
+                <T en="No deadline" ko="마감일 없음" />
+              </span>
             </>
           )}
         </p>
@@ -85,7 +96,7 @@ function OpenCard({ application, today, index }: { application: Application; tod
           rel="noreferrer"
           className="pill-solid glass-press group inline-flex items-center justify-center gap-2 rounded-full py-4 pr-6 pl-7 text-base font-semibold"
         >
-          Apply now
+          <T en="Apply now" ko="신청하기" />
           <ArrowUpRightIcon
             width={18}
             height={18}
@@ -105,17 +116,19 @@ export default function ApplyPage() {
 
   return (
     <>
-      <PageHeader kicker="Apply" title="Join S.P.I.R.I.T">
-        Check what is open right now and send in your application.
+      <PageHeader kicker={<T en="Apply" ko="신청" />} title={<T en="Work with S.P.I.R.I.T" ko="스피릿과 함께하기" />}>
+        <T en="From team recruitment to scrims and practice matches, see what’s open right now." ko="팀원 모집부터 스크림·연습 경기 신청까지, 지금 열려 있는 신청을 확인해 보세요." />
       </PageHeader>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:px-6">
         <section aria-labelledby="open-title">
           <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
             <h2 id="open-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Open
+              <T en="Open" ko="접수 중" />
             </h2>
-            <p className="text-faint font-mono text-sm tabular-nums">{open.length} open</p>
+            <p className="text-faint font-mono text-sm tabular-nums">
+              <T en={`${open.length} open`} ko={`${open.length}건`} />
+            </p>
           </div>
 
           {open.length ? (
@@ -127,8 +140,12 @@ export default function ApplyPage() {
           ) : (
             <div className="glass flex flex-col items-start gap-6 rounded-[36px] p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-2xl font-semibold tracking-tight">Nothing is open right now</p>
-                <p className="text-dim mt-2">New calls are announced on Instagram first.</p>
+                <p className="text-2xl font-semibold tracking-tight">
+                  <T en="Nothing is open right now" ko="지금은 열려 있는 신청이 없습니다" />
+                </p>
+                <p className="text-dim mt-2">
+                  <T en="New calls are announced on Instagram first." ko="새 공고는 인스타그램에 가장 먼저 올라옵니다." />
+                </p>
               </div>
               {instagram ? (
                 <a
@@ -149,7 +166,7 @@ export default function ApplyPage() {
           <section aria-labelledby="closed-title">
             <div className="mb-2 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
               <h2 id="closed-title" className="text-dim text-xl font-semibold tracking-tight">
-                Closed
+                <T en="Closed" ko="마감" />
               </h2>
               <p className="text-faint font-mono text-sm tabular-nums">{closed.length}</p>
             </div>
@@ -159,9 +176,15 @@ export default function ApplyPage() {
                   key={application.id}
                   className="text-faint flex items-baseline justify-between gap-4 border-b border-white/10 py-4"
                 >
-                  <span className="text-lg">{application.title}</span>
+                  <span className="text-lg">
+                    <T en={application.title} ko={application.titleKo} />
+                  </span>
                   <span className="shrink-0 text-sm tabular-nums">
-                    {application.deadline ? `Closed ${formatDate(application.deadline)}` : "Closed"}
+                    {application.deadline ? (
+                      <T en={`Closed ${formatDate(application.deadline)}`} ko={`${formatDate(application.deadline)} 마감`} />
+                    ) : (
+                      <T en="Closed" ko="마감" />
+                    )}
                   </span>
                 </li>
               ))}
@@ -173,7 +196,7 @@ export default function ApplyPage() {
           href="/contact"
           className="text-dim group inline-flex items-center gap-2 self-start text-sm hover:text-white"
         >
-          Questions about applying? Contact us
+          <T en="Questions about applying? Contact us" ko="신청 관련 문의는 연락처에서" />
           <ArrowRightIcon width={16} height={16} className="transition-transform duration-500 group-hover:translate-x-1" />
         </Link>
       </div>

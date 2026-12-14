@@ -1,5 +1,10 @@
 export const teamName = "S.P.I.R.I.T";
-export const school = { name: "Dongtan High School", nameKo: "동탄고등학교", region: "Hwaseong, Gyeonggi-do, South Korea" };
+export const school = {
+  name: "Dongtan High School",
+  nameKo: "동탄고등학교",
+  region: "Hwaseong, Gyeonggi-do, South Korea",
+  regionKo: "경기도 화성시",
+};
 
 export const contactEmail = "ftc.spirit@gmail.com";
 
@@ -48,12 +53,16 @@ export const heroPhotos: HeroPhoto[] = [
 export type Application = {
   id: string;
   title: string;
+  /** Korean title. Falls back to the English one when left out. */
+  titleKo?: string;
   /** Which team(s) this call is for, e.g. "25324" or "25323 · 25324". */
   team?: string;
   /** A sentence or two about who should apply. */
   description?: string;
+  descriptionKo?: string;
   /** Fields being recruited, shown as chips, e.g. ["Hardware", "Software"]. */
   roles?: string[];
+  rolesKo?: string[];
   /** "YYYY-MM-DD". After this date the call moves to "Closed" on its own. */
   deadline?: string;
   /** Set to true to close a call early, before (or without) a deadline. */
@@ -68,10 +77,10 @@ export type Application = {
 export const applications: Application[] = [];
 
 export const navigationLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/awards", label: "Awards" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "Home", labelKo: "홈" },
+  { href: "/about", label: "About", labelKo: "소개" },
+  { href: "/awards", label: "Awards", labelKo: "수상" },
+  { href: "/contact", label: "Contact", labelKo: "연락처" },
 ] as const;
 
 export const firstTeams = [
@@ -106,9 +115,9 @@ export type Member = {
 export type TeamSection = {
   id: string;
   title: string;
-  /** Korean title, kept for when the Korean version is added. */
   titleKo: string;
   caption: string;
+  captionKo: string;
   members: Member[];
 };
 
@@ -118,6 +127,7 @@ export const teamSections: TeamSection[] = [
     title: "Coach & Mentors",
     titleKo: "코치 · 멘토",
     caption: "Support",
+    captionKo: "지도",
     members: [
       {
         nameKo: "최성원",
@@ -140,13 +150,14 @@ export const teamSections: TeamSection[] = [
     title: "S.P.I.R.I.T 25324",
     titleKo: "S.P.I.R.I.T 25324",
     caption: "FTC Team 25324",
+    captionKo: "FTC 팀 25324",
     members: [
       {
         nameKo: "한은율",
         nameEn: "Eunyul Han",
         roleKo: "팀장 · 하드웨어",
         roleEn: "Leader · Hardware",
-        image: "/images/face/E.Y Han.jpg",
+        image: "/images/face/E.Y Han.png",
       },
       {
         nameKo: "송하은",
@@ -193,6 +204,7 @@ export const teamSections: TeamSection[] = [
     title: "S.P.I.R.I.T 25323",
     titleKo: "S.P.I.R.I.T 25323",
     caption: "FTC Team 25323",
+    captionKo: "FTC 팀 25323",
     members: [
       {
         nameKo: "지민건",
@@ -251,8 +263,11 @@ export type AwardImage = { src: string; alt: string };
 export type AwardSeason = {
   year: number;
   season: string;
+  /** "Event — Award". */
   awards: string[];
-  notes: { href: string; label: string }[];
+  /** Korean versions of awards, in the same order. Missing entries fall back to English. */
+  awardsKo?: string[];
+  notes: { href: string; label: string; labelKo?: string }[];
   images: AwardImage[];
 };
 
@@ -262,6 +277,7 @@ export const awardSeasons: AwardSeason[] = [
     year: 2026,
     season: "BIOBUZZ",
     awards: ["Advance Insight Challenge — 2nd Place Ranking"],
+    awardsKo: ["Advance Insight Challenge — 랭킹 2위"],
     notes: [],
     images: [
     ],
@@ -269,7 +285,8 @@ export const awardSeasons: AwardSeason[] = [
   {
     year: 2025,
     season: "DECODE",
-    awards: ["Advance Insight Challenge — 2nd Place Engineering Note","South Korea Championship — Finalist Alliance Captain"],
+    awards: ["Advance Insight Challenge — 2nd Place Engineering Note","Korea Robot Championship — Finalist Alliance Captain"],
+    awardsKo: ["Advance Insight Challenge — 엔지니어링 노트 2위", "코리아 로봇 챔피언십 — 결승 얼라이언스 캡틴"],
     notes: [],
     images: [
       { src: "/images/awards/2025/robot.png", alt: "DECODE 2025 robot" },
@@ -280,11 +297,16 @@ export const awardSeasons: AwardSeason[] = [
     year: 2024,
     season: "INTO THE DEEP",
     awards: [
-      "South Korea Championship — 3rd Place Inspire Award",
-      "South Korea Championship — Finalist Alliance Captain",
-      "FTC 2024–2025 INTO THE DEEP Qualification",
+      "Korea Robot Championship — 3rd Place Inspire Award",
+      "Korea Robot Championship — Finalist Alliance Captain",
+      "World Championship — Qualified, Representing South Korea",
     ],
-    notes: [{ href: "/notes/2024.pdf", label: "Engineering Notebook" }],
+    awardsKo: [
+      "코리아 로봇 챔피언십 — Inspire Award 3위",
+      "코리아 로봇 챔피언십 — 결승 얼라이언스 캡틴",
+      "월드 챔피언십 — 한국 대표 출전",
+    ],
+    notes: [{ href: "/notes/2024.pdf", label: "Engineering Notebook", labelKo: "엔지니어링 노트" }],
     images: [
       { src: "/images/awards/2024/robot.png", alt: "INTO THE DEEP 2024 robot" },
       { src: "/images/awards/2024/design.png", alt: "INTO THE DEEP 2024 robot CAD design" },
@@ -294,9 +316,10 @@ export const awardSeasons: AwardSeason[] = [
     year: 2023,
     season: "CENTERSTAGE",
     awards: [
-      "South Korea Championship — Control Award",
-      "South Korea Championship — Finalist Alliance Captain",
+      "Korea Robot Championship — Control Award",
+      "Korea Robot Championship — Finalist Alliance Captain",
     ],
+    awardsKo: ["코리아 로봇 챔피언십 — Control Award", "코리아 로봇 챔피언십 — 결승 얼라이언스 캡틴"],
     notes: [],
     images: [],
   },

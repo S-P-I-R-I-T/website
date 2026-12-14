@@ -6,13 +6,14 @@ import { contactEmail, firstTeams, socialLinks } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { ArrowUpRightIcon, CopyIcon, InstagramIcon, MailIcon, YouTubeIcon } from "@/components/icons";
+import { T } from "@/components/t";
 
 export const metadata: Metadata = { title: "Contact" };
 
 const tile =
   "glass glass-press group flex min-h-48 w-full flex-col justify-between gap-10 rounded-[32px] p-6 text-left";
 
-function TileBody({ icon, label, value, action }: { icon: ReactNode; label: string; value: string; action: ReactNode }) {
+function TileBody({ icon, label, value, action }: { icon: ReactNode; label: ReactNode; value: ReactNode; action: ReactNode }) {
   return (
     <>
       <span className="flex items-start justify-between">
@@ -32,13 +33,16 @@ function TileBody({ icon, label, value, action }: { icon: ReactNode; label: stri
 export default function ContactPage() {
   return (
     <>
-      <PageHeader kicker="Contact" title="Say hello">
-        Questions, ideas or just curious? Reach us by email or social.
+      <PageHeader kicker={<T en="Contact" ko="연락처" />} title={<T en="Say hello" ko="연락하기" />}>
+        <T
+          en="Questions, ideas or just curious? Reach us by email or social."
+          ko="궁금한 점이나 아이디어가 있다면 이메일이나 SNS로 편하게 연락 주세요."
+        />
       </PageHeader>
 
       <div className="mx-auto grid w-full max-w-6xl gap-3 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
         <CopyEmailButton className={`${tile} sm:col-span-2 lg:col-span-1`}>
-          <TileBody icon={<MailIcon />} label="Email · Click to copy" value={contactEmail} action={<CopyIcon />} />
+          <TileBody icon={<MailIcon />} label={<T en="Email · Click to copy" ko="이메일 · 클릭해서 복사" />} value={contactEmail} action={<CopyIcon />} />
         </CopyEmailButton>
 
         {socialLinks.map((link) => (
@@ -65,7 +69,7 @@ export default function ContactPage() {
                 />
               }
               label="FIRST Tech Challenge"
-              value={`Team ${team.number}`}
+              value={<T en={`Team ${team.number}`} ko={`팀 ${team.number}`} />}
               action={<ArrowUpRightIcon />}
             />
           </a>
@@ -79,8 +83,8 @@ export default function ContactPage() {
             <ArrowUpRightIcon className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
           <span className="flex flex-col gap-1">
-            <span className="text-sm text-black/55">Apply</span>
-            <span className="text-2xl font-semibold">Apply to S.P.I.R.I.T</span>
+            <span className="text-sm text-black/55"><T en="Apply" ko="신청" /></span>
+            <span className="text-2xl font-semibold"><T en="Work with S.P.I.R.I.T" ko="스피릿과 함께하기" /></span>
           </span>
         </Link>
       </div>

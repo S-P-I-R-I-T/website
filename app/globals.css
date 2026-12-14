@@ -12,6 +12,9 @@
 
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
+/* Language: data-lang on <html>, set by LangToggle. <T> shows the matching text. */
+@custom-variant ko (&:where([data-lang=ko], [data-lang=ko] *));
+
 @theme inline {
   --color-white: var(--fg);
   --color-black: var(--bg);
