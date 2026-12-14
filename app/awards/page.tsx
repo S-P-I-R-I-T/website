@@ -1,65 +1,75 @@
-"use client";
+import type { Metadata } from "next";
+import { awardSeasons, seasonRange } from "@/lib/site-data";
+import { PageHeader } from "@/components/page-header";
+import { AwardGallery } from "@/components/award-gallery";
+import { ArrowUpRightIcon, FileIcon } from "@/components/icons";
 
-import { useState } from "react";
-import Image from "next/image";
-import { awardSections } from "@/lib/site-data";
+export const metadata: Metadata = { title: "Awards" };
 
 export default function AwardsPage() {
-  const [modalImage, setModalImage] = useState<string | null>(null);
-
   return (
-    <div id="contents" className="mx-auto w-full max-w-3xl flex flex-col flex-1 py-10 min-h-[500px] content">
-      {awardSections.map((section) => (
-        <details key={section.year} id={`award-${section.year}`}>
-          <summary>
-            <h2>{section.year} ~ {section.year + 1} | {section.season}</h2>
-            <hr />
-          </summary>
+    <>
+      <PageHeader kicker="Awards" title="Seasons">
+        Every season’s robot, and what it won.
+      </PageHeader>
 
-          <ul>
-            {section.awards.map((award) => (
-              <li key={award}>
-                <h3>{award}</h3>
-              </li>
-            ))}
-          </ul>
+      <ol className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 sm:px-6">
+        {awardSeasons.map((season) => (
+          <li
+            key={season.year}
+            id={`season-${season.year}`}
+            className="glass grid scroll-mt-28 gap-8 rounded-[36px] p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr]"
+          >
+            <div className="flex flex-col">
+              <p className="text-dim font-mono text-sm tabular-nums">{seasonRange(season.year)}</p>
+              <h2 className="mt-2 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">{season.season}</h2>
 
-          {section.notes.length > 0 ? (
-            <>
-              {section.notes.map((note) => (
-                <a key={note} href={note} target="_blank" rel="noreferrer">
-                  Engineering note
-                </a>
-              ))}
-            </>
-          ) : null}
+              <ul className="mt-8 flex flex-col">
+                {season.awards.map((award, index) => {
+                  const [event, ...rest] = award.split(" — ");
+                  return (
+                    <li key={award} className="flex gap-4 border-t border-white/10 py-4">
+                      <span className="text-faint w-6 shrink-0 font-mono text-sm tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex flex-col">
+                        <span className="text-lg leading-snug font-medium">{rest.length ? rest.join(" — ") : event}</span>
+                        {rest.length ? <span className="text-dim text-sm">{event}</span> : null}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
 
-          <div className="images">
-            {section.images.map((image) => (
-              <img
-                key={image}
-                src={image}
-                height={100}
-                alt="award image"
-                className="cursor-pointer"
-                onClick={() => setModalImage(image)}
-              />
-            ))}
-          </div>
-        </details>
-      ))}
+              {season.notes.length ? (
+                <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                  {season.notes.map((note) => (
+                    <a
+                      key={note.href}
+                      href={note.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="glass glass-press inline-flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3.5 text-sm font-medium"
+                    >
+                      <FileIcon width={18} height={18} />
+                      {note.label}
+                      <ArrowUpRightIcon width={16} height={16} className="text-dim" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
 
-      <div
-        id="ImageModal"
-        className={`fixed inset-0 z-[200] ${modalImage ? "flex" : "hidden"} items-center justify-center bg-black/80 cursor-pointer`}
-        onClick={() => setModalImage(null)}
-      >
-        <div className="relative max-w-[70vw] max-h-[70vh] p-4">
-          {modalImage ? (
-            <img id="ModalImage" src={modalImage} className="max-w-full max-h-[70vh] object-contain" alt="award modal image" />
-          ) : null}
-        </div>
-      </div>
-    </div>
+            {season.images.length ? (
+              <AwardGallery images={season.images} />
+            ) : (
+              <div className="text-faint hidden place-items-center rounded-3xl border border-dashed border-white/10 text-sm lg:grid">
+                Photos coming soon
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

@@ -1,161 +1,307 @@
+export const teamName = "S.P.I.R.I.T";
+export const school = { name: "Dongtan High School", nameKo: "동탄고등학교", region: "Hwaseong, Gyeonggi-do, South Korea" };
+
+export const contactEmail = "ftc.spirit@gmail.com";
+
+/** Shortcut bar above the cards on the home page. Set to null to hide it. */
+export const announcement: { label: string; href: string } | null = {
+  label: "Biobuzz Tacticsim",
+  href: "https://biobuzz.tacticsim.app/",
+};
+
+export type HeroPhoto = {
+  src: string;
+  alt: string;
+  /** CSS object-position, to keep the subject in frame. Defaults to center. */
+  position?: string;
+};
+
+/** Photos that rotate behind the Home hero, in order. Add more here. */
+export const heroPhotos: HeroPhoto[] = [
+  {
+    src: "/images/hero/KLAbiobuzzHERO.jpg",
+    alt: "S.P.I.R.I.T with both robots at the Advance Insights Challenge",
+    position: "50% 58%",
+  },
+  {
+    src: "/images/hero/KLA25324HERO.jpg",
+    alt: "Team 25324 on stage after placing 2nd at the Advance Insights Challenge",
+    position: "54% 62%",
+  },
+  {
+    src: "/images/hero/KRCdecodeHERO.jpg",
+    alt: "Team 25324 receiving the Finalist Alliance Award at the 2025–2026 Korea Robot Championship",
+    position: "42% 88%",
+  },
+  {
+    src: "/images/hero/KRCdecodeHERO2.jpg",
+    alt: "S.P.I.R.I.T in the pits at the Korea Robot Championship",
+    position: "42% 42%",
+  },
+  {
+    src: "/images/hero/SHTmeetHERO.jpg",
+    alt: "S.P.I.R.I.T members gathered around a laptop",
+    position: "52% 38%",
+  },
+];
+
+export type Application = {
+  id: string;
+  title: string;
+  /** Which team(s) this call is for, e.g. "25324" or "25323 · 25324". */
+  team?: string;
+  /** A sentence or two about who should apply. */
+  description?: string;
+  /** Fields being recruited, shown as chips, e.g. ["Hardware", "Software"]. */
+  roles?: string[];
+  /** "YYYY-MM-DD". After this date the call moves to "Closed" on its own. */
+  deadline?: string;
+  /** Set to true to close a call early, before (or without) a deadline. */
+  closed?: boolean;
+  formUrl: string;
+};
+
+/**
+ * Recruitment calls shown on /apply. To open a new one, add an entry at the top
+ * with its Google Form link; to close one, set a deadline or `closed: true`.
+ */
+export const applications: Application[] = [];
+
 export const navigationLinks = [
-  { href: "/", label: "Home", short: "01" },
-  { href: "/about", label: "About us", short: "02" },
-  { href: "/awards", label: "Awards", short: "03" },
-  { href: "/contact", label: "Contact", short: "04" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/awards", label: "Awards" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const firstTeams = [
+  { number: "25324", href: "https://ftc-events.firstinspires.org/team/25324" },
+  { number: "25323", href: "https://ftc-events.firstinspires.org/team/25323" },
 ] as const;
 
 export const socialLinks = [
   {
-    href: "https://www.instagram.com/ftc_s.p.i.r.i.t/",
-    alt: "Instagram",
-    icon: "/images/Instagram_Glyph_Gradient.png",
-    iconClassName: "h-8 w-8 object-contain",
+    id: "instagram",
+    label: "Instagram",
+    handle: "@ftc_spirit",
+    href: "https://www.instagram.com/ftc_spirit/",
   },
   {
-    href: "https://ftc-events.firstinspires.org/2024/team/25324",
-    alt: "FIRST",
-    icon: "/images/FIRST_Vertical_RGB.png",
-    iconClassName: "h-7 w-7 object-contain",
-  },
-  {
+    id: "youtube",
+    label: "YouTube",
+    handle: "@team25324",
     href: "https://www.youtube.com/@team25324",
-    alt: "YouTube",
-    icon: "/images/youtube_social_icon_red.png",
-    iconClassName: "h-7 w-7 object-contain",
   },
 ] as const;
 
-export const teamSections = [
+export type Member = {
+  nameKo: string;
+  nameEn: string;
+  roleKo: string;
+  roleEn: string;
+  /** Path under /public. Leave undefined when there is no photo yet. */
+  image?: string;
+};
+
+export type TeamSection = {
+  id: string;
+  title: string;
+  /** Korean title, kept for when the Korean version is added. */
+  titleKo: string;
+  caption: string;
+  members: Member[];
+};
+
+export const teamSections: TeamSection[] = [
   {
-    title: "코치 | 멘토",
-    subtitle: "team support",
+    id: "mentors",
+    title: "Coach & Mentors",
+    titleKo: "코치 · 멘토",
+    caption: "Support",
     members: [
       {
         nameKo: "최성원",
-        nameEn: "S.W Choi",
+        nameEn: "Sungwon Choi",
         roleKo: "코치",
-        roleEn: "coach",
+        roleEn: "Coach",
         image: "/images/face/S.W Choi.png",
+      },
+      {
+        nameKo: "유준선",
+        nameEn: "Junseon Yu",
+        roleKo: "코치",
+        roleEn: "Coach",
+        image: "/images/face/J.S Yu.png",
       },
     ],
   },
   {
+    id: "25324",
     title: "S.P.I.R.I.T 25324",
-    subtitle: "",
+    titleKo: "S.P.I.R.I.T 25324",
+    caption: "FTC Team 25324",
     members: [
       {
         nameKo: "한은율",
-        nameEn: "E.Y Han",
-        roleKo: "팀장 | 하드웨어",
-        roleEn: "Leader | hardware",
-        image: "/images/face/E.Y Han.png",
+        nameEn: "Eunyul Han",
+        roleKo: "팀장 · 하드웨어",
+        roleEn: "Leader · Hardware",
+        image: "/images/face/E.Y Han.jpg",
       },
       {
         nameKo: "송하은",
-        nameEn: "H.E Song",
+        nameEn: "Haeun Song",
         roleKo: "하드웨어",
-        roleEn: "hardware",
+        roleEn: "Hardware",
         image: "/images/face/H.E Song.png",
       },
       {
         nameKo: "박서우",
-        nameEn: "S.W Park",
+        nameEn: "Seowoo Park",
         roleKo: "소프트웨어",
-        roleEn: "software",
+        roleEn: "Software",
         image: "/images/face/S.W Park.png",
       },
       {
-        nameKo: "신소민",
-        nameEn: "S.M Shin",
-        roleKo: "매니저",
-        roleEn: "manager",
-        image: "/images/face/S.M Shin.png",
-      },
-      {
         nameKo: "정현준",
-        nameEn: "H.J Jeong",
+        nameEn: "Hyunjun Jeong",
         roleKo: "하드웨어",
-        roleEn: "hardware",
-        image: "",
+        roleEn: "Hardware",
       },
       {
-        nameKo: "추지호",
-        nameEn: "J.H Chu",
-        roleKo: "소프트웨어",
-        roleEn: "software",
-        image: "/images/face/J.H Chu.jpg",
+        nameKo: "최우성",
+        nameEn: "Woosung Choi",
+        roleKo: "하드웨어",
+        roleEn: "Hardware",
       },
       {
-        nameKo: "조채훈",
-        nameEn: "C.H Jo",
-        roleKo: "소프트웨어",
-        roleEn: "software",
-        image: "/images/face/C.H Jo.webp",
+        nameKo: "이유찬",
+        nameEn: "Yuchan Lee",
+        roleKo: "하드웨어",
+        roleEn: "Hardware",
+      },
+      {
+        nameKo: "최서진",
+        nameEn: "Seojin Choi",
+        roleKo: "하드웨어",
+        roleEn: "Hardware",
       },
     ],
   },
   {
+    id: "25323",
     title: "S.P.I.R.I.T 25323",
-    subtitle: "",
+    titleKo: "S.P.I.R.I.T 25323",
+    caption: "FTC Team 25323",
     members: [
       {
         nameKo: "지민건",
-        nameEn: "M.G Ji",
-        roleKo: "팀장 | 소프트웨어",
-        roleEn: "Leader | software",
+        nameEn: "Mingeon Ji",
+        roleKo: "팀장 · 하드웨어",
+        roleEn: "Leader · Hardware",
         image: "/images/face/M.G Ji.jpg",
       },
       {
         nameKo: "정성원",
-        nameEn: "S.W Jeong",
+        nameEn: "Sungwon Jeong",
         roleKo: "하드웨어",
-        roleEn: "hardware",
+        roleEn: "Hardware",
         image: "/images/face/S.W Jeong.png",
       },
       {
-        nameKo: "서동범",
-        nameEn: "D.B Seo",
+        nameKo: "김하늘",
+        nameEn: "Haneul Kim",
+        roleKo: "소프트웨어",
+        roleEn: "Software",
+      },
+      {
+        nameKo: "이다훈",
+        nameEn: "Dahoon Lee",
         roleKo: "하드웨어",
-        roleEn: "hardware",
-        image: "/images/face/D.B Seo.jpg",
+        roleEn: "Hardware",
+        image: "/images/face/D.H Lee.png",
+      },
+      {
+        nameKo: "서민규",
+        nameEn: "Mingyu Seo",
+        roleKo: "하드웨어",
+        roleEn: "Hardware",
+        image: "/images/face/M.G Seo.png",
+      },
+      {
+        nameKo: "이명재",
+        nameEn: "Myungjae Lee",
+        roleKo: "하드웨어",
+        roleEn: "Hardware",
+        image: "/images/face/M.J Lee.png",
+      },
+      {
+        nameKo: "성우현",
+        nameEn: "Woohyun Sung",
+        roleKo: "소프트웨어",
+        roleEn: "Software",
+        image: "/images/face/W.H Sung.png",
       },
     ],
   },
-] as const;
+];
 
-export const awardSections = [
+export type AwardImage = { src: string; alt: string };
+
+export type AwardSeason = {
+  year: number;
+  season: string;
+  awards: string[];
+  notes: { href: string; label: string }[];
+  images: AwardImage[];
+};
+
+/** Newest season first. */
+export const awardSeasons: AwardSeason[] = [
   {
-    year: 2023,
-    season: "CENTERSTAGE",
-    awards: [
-      "South Korea Championship - Control Award",
-      "South Korea Championship - Finalist Alliance - Captain",
-    ],
+    year: 2026,
+    season: "BIOBUZZ",
+    awards: ["Advance Insight Challenge — 2nd Place Ranking"],
     notes: [],
-    images: [],
-  },
-  {
-    year: 2024,
-    season: "INTO THE DEEP",
-    awards: [
-      "South Korea Championship - 3rd Place Inspire Award",
-      "South Korea Championship - Finalist Alliance - Captain",
-      "FTC 2024-2025 INTO THE DEEP Qualification",
-    ],
-    notes: ["/notes/2024.pdf"],
     images: [
-      "/images/awards/2024/design.png",
-      "/images/awards/2024/robot.png",
     ],
   },
   {
     year: 2025,
     season: "DECODE",
-    awards: ["South Korea Championship - Finalist Alliance - Captain"],
+    awards: ["Advance Insight Challenge — 2nd Place Engineering Note","South Korea Championship — Finalist Alliance Captain"],
     notes: [],
-    images: ["/images/awards/2025/design.png",
-      "/images/awards/2025/robot.png"
+    images: [
+      { src: "/images/awards/2025/robot.png", alt: "DECODE 2025 robot" },
+      { src: "/images/awards/2025/design.png", alt: "DECODE 2025 robot CAD design" },
     ],
   },
-] as const;
+  {
+    year: 2024,
+    season: "INTO THE DEEP",
+    awards: [
+      "South Korea Championship — 3rd Place Inspire Award",
+      "South Korea Championship — Finalist Alliance Captain",
+      "FTC 2024–2025 INTO THE DEEP Qualification",
+    ],
+    notes: [{ href: "/notes/2024.pdf", label: "Engineering Notebook" }],
+    images: [
+      { src: "/images/awards/2024/robot.png", alt: "INTO THE DEEP 2024 robot" },
+      { src: "/images/awards/2024/design.png", alt: "INTO THE DEEP 2024 robot CAD design" },
+    ],
+  },
+  {
+    year: 2023,
+    season: "CENTERSTAGE",
+    awards: [
+      "South Korea Championship — Control Award",
+      "South Korea Championship — Finalist Alliance Captain",
+    ],
+    notes: [],
+    images: [],
+  },
+];
+
+export function seasonRange(year: number) {
+  return `${year}–${String(year + 1).slice(2)}`;
+}
