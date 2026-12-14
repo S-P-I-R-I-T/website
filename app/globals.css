@@ -15,6 +15,9 @@
 /* Language: data-lang on <html>, set by LangToggle. <T> shows the matching text. */
 @custom-variant ko (&:where([data-lang=ko], [data-lang=ko] *));
 
+/* Winter look (snow, Santa hat): data-season on <html>, see app/layout.tsx. */
+@custom-variant winter (&:where([data-season=winter], [data-season=winter] *));
+
 @theme inline {
   --color-white: var(--fg);
   --color-black: var(--bg);
@@ -47,12 +50,13 @@
   --glass-shadow-near: rgb(0 0 0 / 0.4);
   --glass-shadow-far: rgb(0 0 0 / 0.7);
   --glass-solid: #141414;
+  --hat-fur: #f4f4f4;
+  --hat-edge: none;
   --rim-0: rgb(255 255 255 / 0.6);
   --rim-22: rgb(255 255 255 / 0.12);
   --rim-50: rgb(255 255 255 / 0.02);
   --rim-78: rgb(255 255 255 / 0.12);
   --rim-100: rgb(255 255 255 / 0.45);
-  --pill-glow: rgb(255 255 255 / 0.35);
 }
 
 [data-theme=light] {
@@ -78,12 +82,13 @@
   --glass-shadow-near: rgb(0 0 0 / 0.08);
   --glass-shadow-far: rgb(0 0 0 / 0.18);
   --glass-solid: #f2f2f2;
+  --hat-fur: #fff;
+  --hat-edge: rgb(0 0 0 / 0.25);
   --rim-0: rgb(255 255 255 / 1);
   --rim-22: rgb(0 0 0 / 0.05);
   --rim-50: rgb(0 0 0 / 0.08);
   --rim-78: rgb(0 0 0 / 0.1);
   --rim-100: rgb(0 0 0 / 0.2);
-  --pill-glow: rgb(0 0 0 / 0.25);
 }
 
 html {
@@ -92,6 +97,12 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 body {
@@ -126,7 +137,6 @@ body {
   border-radius: 9999px;
   background: radial-gradient(closest-side, var(--orb), transparent);
   filter: blur(20px);
-  will-change: transform;
 }
 
 .ambient__orb:nth-child(1) {
@@ -134,7 +144,6 @@ body {
   height: 60vmax;
   left: -20vmax;
   top: -25vmax;
-  animation: drift-a 38s var(--ease-glass) infinite alternate;
 }
 
 .ambient__orb:nth-child(2) {
@@ -143,7 +152,6 @@ body {
   right: -15vmax;
   top: 20vh;
   opacity: 0.7;
-  animation: drift-b 46s var(--ease-glass) infinite alternate;
 }
 
 .ambient__orb:nth-child(3) {
@@ -152,7 +160,6 @@ body {
   left: 20vw;
   bottom: -35vmax;
   opacity: 0.55;
-  animation: drift-c 52s var(--ease-glass) infinite alternate;
 }
 
 /* film grain, keeps flat blacks from banding */
@@ -164,15 +171,6 @@ body {
   background-image: var(--grain);
 }
 
-@keyframes drift-a {
-  to { transform: translate3d(18vw, 22vh, 0) scale(1.15); }
-}
-@keyframes drift-b {
-  to { transform: translate3d(-24vw, 30vh, 0) scale(0.85); }
-}
-@keyframes drift-c {
-  to { transform: translate3d(-10vw, -28vh, 0) scale(1.2); }
-}
 
 /* ---------- Liquid glass ---------- */
 
@@ -233,31 +231,31 @@ html[data-refract] .glass-refract {
   backdrop-filter: url(#liquid-refract) saturate(170%) brightness(1.05);
 }
 
-/* interactive glass: lifts and squishes slightly, like a drop of liquid */
+/* interactive glass: brightens a step on hover and squishes slightly when pressed */
 @utility glass-press {
   transition:
-    transform 400ms var(--ease-glass),
-    box-shadow 400ms var(--ease-glass),
-    background 300ms var(--ease-glass);
+    transform 200ms var(--ease-glass),
+    background-color 200ms var(--ease-glass);
 
   @media (hover: hover) {
-    &:hover {
-      transform: translateY(-2px) scale(1.015);
+    &:where(.glass):hover {
+      background-color: color-mix(in srgb, var(--fg) 5%, transparent);
+    }
+    &:where(.pill-solid):hover {
+      background-color: color-mix(in srgb, var(--fg) 86%, var(--bg));
     }
   }
   &:active {
-    transform: scale(0.97);
-    transition-duration: 120ms;
+    transform: scale(0.98);
+    transition-duration: 100ms;
   }
 }
 
 /* solid foreground-colored control, the one bit of full contrast on a page */
 @utility pill-solid {
-  background: var(--fg);
+  background-color: var(--fg);
   color: var(--bg);
-  box-shadow:
-    inset 0 -2px 0 0 color-mix(in srgb, var(--bg) 12%, transparent),
-    0 8px 24px -8px var(--pill-glow);
+  box-shadow: inset 0 -2px 0 0 color-mix(in srgb, var(--bg) 12%, transparent);
 }
 
 @utility text-dim {
@@ -268,19 +266,29 @@ html[data-refract] .glass-refract {
   color: color-mix(in srgb, var(--fg) 42%, transparent);
 }
 
+/* ---------- Emblem ---------- */
+
+/* vector emblem as a mask, so it takes the text color; in winter it makes room for <SantaHat> */
+.emblem {
+  mask: url(/images/spirit-emblem.svg) center / contain no-repeat;
+}
+
+[data-season=winter] .emblem {
+  mask-image: url(/images/spirit-emblem-santa.svg);
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(6px);
+    transform: translateY(12px);
   }
 }
 
 @utility rise {
-  animation: rise 900ms var(--ease-glass) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  animation: rise 600ms var(--ease-glass) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 60ms);
 }
 
 @keyframes slide-progress {

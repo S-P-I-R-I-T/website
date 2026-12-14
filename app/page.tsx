@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { announcement, awardSeasons, heroPhotos, school, seasonRange } from "@/lib/site-data";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { Slogan } from "@/components/slogan";
 import { Wordmark } from "@/components/wordmark";
+import { SantaHat } from "@/components/santa-hat";
 import { ArrowRightIcon, MapPinIcon } from "@/components/icons";
 import { T } from "@/components/t";
 
@@ -17,15 +17,16 @@ export default function Home() {
         {/* the robots, in black and white, are what the glass bends */}
         <HeroSlideshow photos={heroPhotos} />
 
-        <Image
-          src="/images/spiritnewlogo.png"
-          alt="S.P.I.R.I.T emblem"
-          width={320}
-          height={320}
-          preload
-          className="rise size-48 drop-shadow-[0_20px_60px_rgb(0_0_0/0.8)] light:invert light:drop-shadow-[0_20px_50px_rgb(255_255_255/0.9)] sm:size-72"
-        />
-        <h1 className="rise mt-2 text-[clamp(3.25rem,13vw,8.5rem)] leading-none" style={delay(1)}>
+        {/* vector emblem used as a mask, so it takes the theme's text color and stays sharp at any size */}
+        <div
+          role="img"
+          aria-label="S.P.I.R.I.T emblem"
+          className="rise relative size-48 drop-shadow-[0_20px_60px_rgb(0_0_0/0.8)] light:drop-shadow-[0_20px_50px_rgb(255_255_255/0.9)] sm:size-72"
+        >
+          <span className="emblem block size-full bg-white" />
+          <SantaHat />
+        </div>
+        <h1 className="rise mt-2 text-[clamp(3.25rem,13vw,8.5rem)] leading-none tracking-[-0.03em]" style={delay(1)}>
           <Wordmark />
         </h1>
         <p className="rise text-dim mt-6 font-mono text-sm tabular-nums sm:text-base" style={delay(2)}>
@@ -42,24 +43,22 @@ export default function Home() {
             href={announcement.href}
             target="_blank"
             rel="noreferrer"
-            className="glass glass-press group flex items-center gap-3 rounded-full py-4 pr-5 pl-6 sm:col-span-3"
+            className="glass glass-press group flex items-center gap-3 rounded-full py-4 pr-6 pl-7 sm:col-span-3"
           >
             <span className="mr-auto truncate font-medium">{announcement.label}</span>
             <ArrowRightIcon
-              width={18}
-              height={18}
               className="text-dim shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:text-white"
             />
           </a>
         ) : null}
         <Link
           href="/about"
-          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-1"
+          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[28px] p-7 sm:col-span-1"
         >
           <span className="text-dim text-sm"><T en="About" ko="소개" /></span>
           <span className="flex flex-col gap-3">
-            <MapPinIcon width={28} height={28} className="text-dim" />
-            <span className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[2.6rem]">
+            <MapPinIcon className="text-dim" />
+            <span className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] ko:leading-[1.2] ko:tracking-[-0.02em] sm:text-[2.6rem]">
               <T en={school.name} ko={school.nameKo} />
             </span>
             <span className="text-dim"><T en={school.region} ko={school.regionKo} /></span>
@@ -72,7 +71,7 @@ export default function Home() {
 
         <Link
           href="/awards"
-          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-2"
+          className="glass glass-press group flex flex-col justify-between gap-12 rounded-[28px] p-7 sm:col-span-2"
         >
           <span className="text-dim text-sm"><T en="Awards" ko="수상" /></span>
           <ul className="flex flex-col gap-3">

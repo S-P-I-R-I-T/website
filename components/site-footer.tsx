@@ -13,7 +13,7 @@ export function SiteFooter() {
     <footer className="mx-auto w-full max-w-6xl px-4 pt-24 pb-10 sm:px-6">
       <div className="flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row">
         <div className="flex flex-col items-center gap-1 sm:items-start">
-          <Wordmark className="text-xl" />
+          <Wordmark className="text-xl tracking-[-0.01em]" />
           <p className="text-faint text-sm">
             <T en={school.name} ko={school.nameKo} /> · FTC 25323 · 25324
           </p>

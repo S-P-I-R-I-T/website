@@ -40,12 +40,12 @@ function OpenCard({ application, today, index }: { application: Application; tod
 
   return (
     <li
-      className="rise glass flex flex-col gap-10 rounded-[36px] p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between"
+      className="rise glass flex flex-col gap-10 rounded-[28px] p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between"
       style={{ "--i": index } as CSSProperties}
     >
       <div className="flex flex-col gap-4">
         <p className="flex items-center gap-2 text-sm font-medium">
-          <span className="size-2 rounded-full bg-white shadow-[0_0_12px_rgb(255_255_255/0.8)]" aria-hidden="true" />
+          <span className="size-2 rounded-full bg-white" aria-hidden="true" />
           <T en="Open" ko="접수 중" />
           {application.team ? <span className="text-faint font-mono tabular-nums">· {application.team}</span> : null}
         </p>
@@ -98,8 +98,6 @@ function OpenCard({ application, today, index }: { application: Application; tod
         >
           <T en="Apply now" ko="신청하기" />
           <ArrowUpRightIcon
-            width={18}
-            height={18}
             className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </a>
@@ -116,7 +114,9 @@ export default function ApplyPage() {
 
   return (
     <>
-      <PageHeader kicker={<T en="Apply" ko="신청" />} title={<T en="Work with S.P.I.R.I.T" ko="스피릿과 함께하기" />}>
+      <PageHeader
+        kicker={<T en={`${open.length} open · ${closed.length} closed`} ko={`접수 중 ${open.length} · 마감 ${closed.length}`} />}
+        title={<T en="Work with S.P.I.R.I.T" ko="스피릿과 함께하기" />}>
         <T en="From team recruitment to scrims and practice matches, see what’s open right now." ko="팀원 모집부터 스크림·연습 경기 신청까지, 지금 열려 있는 신청을 확인해 보세요." />
       </PageHeader>
 
@@ -138,7 +138,7 @@ export default function ApplyPage() {
               ))}
             </ul>
           ) : (
-            <div className="glass flex flex-col items-start gap-6 rounded-[36px] p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="glass flex flex-col items-start gap-6 rounded-[28px] p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-2xl font-semibold tracking-tight">
                   <T en="Nothing is open right now" ko="지금은 열려 있는 신청이 없습니다" />

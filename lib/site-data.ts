@@ -8,6 +8,12 @@ export const school = {
 
 export const contactEmail = "ftc.spirit@gmail.com";
 
+/**
+ * Winter look: snow over the site and the emblem in a Santa hat. "winter" turns it on from
+ * December to February (Korea time); "on" / "off" force it.
+ */
+export const snow: "winter" | "on" | "off" = "winter";
+
 /** Shortcut bar above the cards on the home page. Set to null to hide it. */
 export const announcement: { label: string; href: string } | null = {
   label: "Biobuzz Tacticsim",

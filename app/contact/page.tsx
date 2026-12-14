@@ -11,7 +11,7 @@ import { T } from "@/components/t";
 export const metadata: Metadata = { title: "Contact" };
 
 const tile =
-  "glass glass-press group flex min-h-48 w-full flex-col justify-between gap-10 rounded-[32px] p-6 text-left";
+  "glass glass-press group flex min-h-48 w-full flex-col justify-between gap-10 rounded-[28px] p-6 text-left";
 
 function TileBody({ icon, label, value, action }: { icon: ReactNode; label: ReactNode; value: ReactNode; action: ReactNode }) {
   return (
@@ -33,10 +33,10 @@ function TileBody({ icon, label, value, action }: { icon: ReactNode; label: Reac
 export default function ContactPage() {
   return (
     <>
-      <PageHeader kicker={<T en="Contact" ko="연락처" />} title={<T en="Say hello" ko="연락하기" />}>
+      <PageHeader title={<T en="Contact" ko="문의하기" />}>
         <T
-          en="Questions, ideas or just curious? Reach us by email or social."
-          ko="궁금한 점이나 아이디어가 있다면 이메일이나 SNS로 편하게 연락 주세요."
+          en="Scrims, joining the team or anything else about S.P.I.R.I.T. Email us or send a message on Instagram."
+          ko="스크림, 팀원 모집, 그 밖에 스피릿에 관한 문의는 이메일이나 인스타그램으로 보내 주세요."
         />
       </PageHeader>
 
@@ -77,7 +77,7 @@ export default function ContactPage() {
 
         <Link
           href="/apply"
-          className="pill-solid glass-press group flex min-h-48 flex-col justify-between gap-10 rounded-[32px] p-6"
+          className="pill-solid glass-press group flex min-h-48 flex-col justify-between gap-10 rounded-[28px] p-6"
         >
           <span className="flex justify-end">
             <ArrowUpRightIcon className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

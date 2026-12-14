@@ -50,8 +50,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       title="Switch theme"
       className={`relative grid size-10 shrink-0 place-items-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white ${className}`}
     >
-      <SunIcon width={18} height={18} className="light:hidden" />
-      <MoonIcon width={18} height={18} className="hidden light:block" />
+      <SunIcon width={16} height={16} className="light:hidden" />
+      <MoonIcon width={16} height={16} className="hidden light:block" />
     </button>
   );
 }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { teamSections, type Member } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
+import { LogoDownloads } from "@/components/logo-downloads";
 import { T } from "@/components/t";
 
 export const metadata: Metadata = { title: "About" };
@@ -13,8 +14,8 @@ function initials(nameEn: string) {
 
 function MemberCard({ member, index }: { member: Member; index: number }) {
   return (
-    <li className="rise glass group flex flex-col rounded-[22px] p-1.5" style={{ "--i": index } as CSSProperties}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[17px] bg-white/[0.04]">
+    <li className="rise glass group flex flex-col rounded-[20px] p-1.5" style={{ "--i": index } as CSSProperties}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-white/[0.04]">
         {member.image ? (
           <Image
             src={member.image}
@@ -37,10 +38,14 @@ function MemberCard({ member, index }: { member: Member; index: number }) {
   );
 }
 
+const memberCount = teamSections.reduce((sum, section) => sum + section.members.length, 0);
+
 export default function AboutPage() {
   return (
     <>
-      <PageHeader kicker={<T en="About us" ko="팀 소개" />} title={<T en="Team S.P.I.R.I.T" ko="S.P.I.R.I.T 팀" />}>
+      <PageHeader
+        kicker={<T en={`FTC 25324 · 25323 · ${memberCount} people`} ko={`FTC 25324 · 25323 · ${memberCount}명`} />}
+        title={<T en="Team S.P.I.R.I.T" ko="S.P.I.R.I.T 팀" />}>
         <T
           en="A coach and two teams, 25324 and 25323, designing, building and programming robots together."
           ko="코치진과 25324, 25323 두 팀이 함께 로봇을 설계하고, 만들고, 프로그래밍합니다."
@@ -65,6 +70,16 @@ export default function AboutPage() {
             </ul>
           </section>
         ))}
+
+        <section id="logo" aria-labelledby="logo-title" className="scroll-mt-28">
+          <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
+            <h2 id="logo-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <T en="Logo" ko="로고" />
+            </h2>
+            <p className="text-faint font-mono text-sm tabular-nums">SVG · PNG</p>
+          </div>
+          <LogoDownloads />
+        </section>
       </div>
     </>
   );

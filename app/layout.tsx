@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Noto_Sans_KR } from "next/font/google";
 import { Ambient, GlassEffects } from "@/components/glass-effects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { snow } from "@/lib/site-data";
+import { Snowfall } from "@/components/snowfall";
 import { ToastProvider } from "@/components/toast";
 import "./globals.css";
 
@@ -32,7 +34,7 @@ export const viewport: Viewport = {
  * browsers set to Korean and English for everyone else.
  * See node_modules/next/dist/docs/app/guides/preventing-flash-before-hydration.md
  */
-const prefsScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="ko"&&l!=="en")l=/^ko/i.test(navigator.language||"")?"ko":"en";d.setAttribute("data-lang",l);d.lang=l})()`;
+const prefsScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="ko"&&l!=="en")l=/^ko/i.test(navigator.language||"")?"ko":"en";d.setAttribute("data-lang",l);d.lang=l;var s=${JSON.stringify(snow)},m=+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",month:"numeric"}).format(new Date());if(s==="on"||(s==="winter"&&(m===12||m<=2)))d.setAttribute("data-season","winter")})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -53,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteNav />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <Snowfall />
         </ToastProvider>
       </body>
     </html>
