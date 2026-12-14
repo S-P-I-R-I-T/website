@@ -6,6 +6,7 @@ import { HeroSlideshow } from "@/components/hero-slideshow";
 import { Slogan } from "@/components/slogan";
 import { Wordmark } from "@/components/wordmark";
 import { ArrowRightIcon, MapPinIcon } from "@/components/icons";
+import { T } from "@/components/t";
 
 const delay = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -28,7 +29,7 @@ export default function Home() {
           <Wordmark />
         </h1>
         <p className="rise text-dim mt-6 font-mono text-sm tabular-nums sm:text-base" style={delay(2)}>
-          FTC team 25323 <span className="text-faint mx-2">/</span> team 25324
+          <T en="FTC team" ko="FTC 팀" /> 25323 <span className="text-faint mx-2">/</span> <T en="team" ko="팀" /> 25324
         </p>
         <div className="rise mt-10" style={delay(3)}>
           <Slogan />
@@ -55,16 +56,16 @@ export default function Home() {
           href="/about"
           className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-1"
         >
-          <span className="text-dim text-sm">About</span>
+          <span className="text-dim text-sm"><T en="About" ko="소개" /></span>
           <span className="flex flex-col gap-3">
             <MapPinIcon width={28} height={28} className="text-dim" />
             <span className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[2.6rem]">
-              {school.name}
+              <T en={school.name} ko={school.nameKo} />
             </span>
-            <span className="text-dim">{school.region}</span>
+            <span className="text-dim"><T en={school.region} ko={school.regionKo} /></span>
           </span>
           <span className="flex items-center justify-between text-lg">
-            Meet the team
+            <T en="Meet the team" ko="팀 소개 보기" />
             <ArrowRightIcon className="transition-transform duration-500 group-hover:translate-x-1" />
           </span>
         </Link>
@@ -73,7 +74,7 @@ export default function Home() {
           href="/awards"
           className="glass glass-press group flex flex-col justify-between gap-12 rounded-[32px] p-7 sm:col-span-2"
         >
-          <span className="text-dim text-sm">Awards</span>
+          <span className="text-dim text-sm"><T en="Awards" ko="수상" /></span>
           <ul className="flex flex-col gap-3">
             {awardSeasons.map((season) => (
               <li key={season.year} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 last:border-0 last:pb-0">
@@ -85,7 +86,7 @@ export default function Home() {
             ))}
           </ul>
           <span className="flex items-center justify-between text-lg">
-            Awards by season
+            <T en="Awards by season" ko="시즌별 수상 기록" />
             <ArrowRightIcon className="transition-transform duration-500 group-hover:translate-x-1" />
           </span>
         </Link>

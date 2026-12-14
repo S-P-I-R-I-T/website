@@ -27,21 +27,24 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint: applies the theme the visitor picked last time (saved by ThemeToggle).
- * Dark is the default. See node_modules/next/dist/docs/app/guides/preventing-flash-before-hydration.md
+ * Runs before first paint: applies the theme and language the visitor picked last time (saved by
+ * ThemeToggle and LangToggle). Dark is the default theme; the language defaults to Korean for
+ * browsers set to Korean and English for everyone else.
+ * See node_modules/next/dist/docs/app/guides/preventing-flash-before-hydration.md
  */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+const prefsScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var l;try{l=localStorage.getItem("lang")}catch(e){}if(l!=="ko"&&l!=="en")l=/^ko/i.test(navigator.language||"")?"ko":"en";d.setAttribute("data-lang",l);d.lang=l})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       data-theme="dark"
+      data-lang="en"
       suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} ${notoKr.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: prefsScript }} />
       </head>
       <body className="flex min-h-dvh flex-col font-sans">
         <ToastProvider>

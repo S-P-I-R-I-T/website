@@ -3,6 +3,7 @@ import { contactEmail, firstTeams, school, socialLinks, teamName } from "@/lib/s
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { Wordmark } from "@/components/wordmark";
 import { InstagramIcon, MailIcon, YouTubeIcon } from "@/components/icons";
+import { T } from "@/components/t";
 
 const iconButton =
   "glass glass-press grid size-11 place-items-center rounded-full text-white/80 hover:text-white";
@@ -13,7 +14,9 @@ export function SiteFooter() {
       <div className="flex flex-col items-center justify-between gap-8 border-t border-white/10 pt-8 sm:flex-row">
         <div className="flex flex-col items-center gap-1 sm:items-start">
           <Wordmark className="text-xl" />
-          <p className="text-faint text-sm">{school.name} · FTC 25323 · 25324</p>
+          <p className="text-faint text-sm">
+            <T en={school.name} ko={school.nameKo} /> · FTC 25323 · 25324
+          </p>
         </div>
 
         <ul className="flex items-center gap-2">

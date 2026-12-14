@@ -7,6 +7,8 @@ import { navigationLinks } from "@/lib/site-data";
 import { ArrowRightIcon } from "@/components/icons";
 import { Wordmark } from "@/components/wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LangToggle } from "@/components/lang-toggle";
+import { T } from "@/components/t";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -54,21 +56,22 @@ export function SiteNav() {
                       active ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]" : "text-white/60 hover:text-white"
                     }`}
                   >
-                    {link.label}
+                    <T en={link.label} ko={link.labelKo} />
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          <ThemeToggle className="ml-1" />
+          <LangToggle className="ml-1" />
+          <ThemeToggle />
 
           <Link
             href="/apply"
             aria-current={isActive(pathname, "/apply") ? "page" : undefined}
             className="pill-solid glass-press ml-1 hidden items-center gap-1 rounded-full py-2 pr-3 pl-4 text-sm font-semibold sm:flex"
           >
-            Apply
+            <T en="Apply" ko="신청하기" />
             <ArrowRightIcon width={16} height={16} />
           </Link>
 
@@ -116,7 +119,7 @@ export function SiteNav() {
                       active ? "bg-white/12 text-white" : "text-white/70"
                     }`}
                   >
-                    {link.label}
+                    <T en={link.label} ko={link.labelKo} />
                   </Link>
                 </li>
               );
@@ -128,7 +131,7 @@ export function SiteNav() {
                 tabIndex={open ? undefined : -1}
                 className="pill-solid flex items-center justify-center gap-1 rounded-[18px] py-4 text-base font-semibold"
               >
-                Apply
+                <T en="Apply" ko="신청하기" />
                 <ArrowRightIcon width={18} height={18} />
               </Link>
             </li>

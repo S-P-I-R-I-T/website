@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { teamSections, type Member } from "@/lib/site-data";
 import { PageHeader } from "@/components/page-header";
+import { T } from "@/components/t";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -29,8 +30,8 @@ function MemberCard({ member, index }: { member: Member; index: number }) {
         )}
       </div>
       <div className="flex flex-col gap-0.5 px-2 pt-2.5 pb-2">
-        <p className="text-sm font-semibold sm:text-base">{member.nameEn}</p>
-        <p className="text-dim text-xs leading-snug sm:text-sm">{member.roleEn}</p>
+        <p className="text-sm font-semibold sm:text-base"><T en={member.nameEn} ko={member.nameKo} /></p>
+        <p className="text-dim text-xs leading-snug sm:text-sm"><T en={member.roleEn} ko={member.roleKo} /></p>
       </div>
     </li>
   );
@@ -39,8 +40,11 @@ function MemberCard({ member, index }: { member: Member; index: number }) {
 export default function AboutPage() {
   return (
     <>
-      <PageHeader kicker="About us" title="Team S.P.I.R.I.T">
-        A coach and two teams, 25324 and 25323, designing, building and programming robots together.
+      <PageHeader kicker={<T en="About us" ko="팀 소개" />} title={<T en="Team S.P.I.R.I.T" ko="S.P.I.R.I.T 팀" />}>
+        <T
+          en="A coach and two teams, 25324 and 25323, designing, building and programming robots together."
+          ko="코치진과 25324, 25323 두 팀이 함께 로봇을 설계하고, 만들고, 프로그래밍합니다."
+        />
       </PageHeader>
 
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 sm:px-6">
@@ -48,10 +52,10 @@ export default function AboutPage() {
           <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-28">
             <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-white/10 pb-4">
               <h2 id={`${section.id}-title`} className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                {section.title}
+                <T en={section.title} ko={section.titleKo} />
               </h2>
               <p className="text-faint font-mono text-sm tabular-nums">
-                {section.caption} · {section.members.length}
+                <T en={section.caption} ko={section.captionKo} /> · {section.members.length}
               </p>
             </div>
             <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">

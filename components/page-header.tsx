@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
-  title: string;
-  kicker: string;
+  title: ReactNode;
+  kicker: ReactNode;
   children?: ReactNode;
 };
 
